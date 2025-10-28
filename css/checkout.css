@@ -1,0 +1,752 @@
+/* /css/checkout.css */
+
+/* --- Global & Body Setup --- */
+:root {
+    --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Or use Poppins/Jost if preferred */
+    --color-text: #222;
+    --color-text-light: #777;
+    --color-border: #e5e5e5;
+    --color-background-light: #f8f9fa;
+    --color-primary: #000;
+    --border-radius: 6px;
+    --transition-speed: 0.3s ease;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    background-color: #fff; /* White background for the page */
+}
+
+/* --- Checkout Page Layout --- */
+.checkout-page {
+    max-width: 1200px;
+    margin: 40px auto; /* Adjust top margin if your header height is different */
+    padding: 0 15px; /* Add some side padding */
+}
+
+.checkout-page > h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.checkout-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking on smaller screens */
+    gap: 40px; /* Space between form and summary */
+}
+
+/* --- Left Column: Form --- */
+.checkout-form-container {
+    flex: 1 1 60%; /* Takes up roughly 60% width, allows shrinking */
+    min-width: 320px;
+}
+
+.checkout-form-container h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.form-group-row {
+    display: flex;
+    gap: 20px;
+}
+.form-group-row .form-group {
+    flex: 1; /* Makes inputs share space equally */
+}
+
+/* --- Payment Options --- */
+.payment-options {
+    margin-top: 30px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-background-light);
+    padding: 15px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"] {
+    margin-right: 15px;
+    accent-color: var(--color-primary); /* Modern way to style radio button check */
+    width: 18px;
+    height: 18px;
+}
+.payment-option label {
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* --- Place Order Button --- */
+#place-order-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color var(--transition-speed);
+    position: relative; /* For potential spinner */
+}
+
+#place-order-btn:hover:not(:disabled) {
+    background-color: #333;
+}
+
+#place-order-btn:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* --- Right Column: Order Summary --- */
+.order-summary-container {
+    flex: 1 1 35%; /* Takes up roughly 35% width, allows shrinking */
+    min-width: 300px;
+    background-color: var(--color-background-light);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    height: fit-content; /* Stops it stretching */
+}
+
+.order-summary-container h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+#order-summary-list p { /* Style for the loading/empty message */
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 20px 0;
+}
+
+.summary-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start; /* Align top if details wrap */
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+.summary-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.summary-item-image {
+    width: 70px;
+    height: auto; /* Maintain aspect ratio */
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+}
+
+.summary-item-details {
+    flex-grow: 1;
+}
+.summary-item-details h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 5px 0;
+}
+.summary-item-details p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+.summary-item-price {
+    font-weight: 500;
+    font-size: 1rem;
+    white-space: nowrap; /* Prevent price from wrapping */
+}
+
+.order-totals {
+    margin-top: 30px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 20px;
+}
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+.total-row span:first-child {
+    color: var(--color-text-light);
+}
+.total-row span:last-child {
+    font-weight: 500;
+}
+
+.grand-total {
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--color-border);
+}
+.grand-total span:first-child {
+    color: var(--color-text); /* Make 'Total' black */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .checkout-container {
+        gap: 30px;
+    }
+    .checkout-form-container {
+        flex: 1 1 55%;
+    }
+    .order-summary-container {
+        flex: 1 1 40%;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout-container {
+        flex-direction: column-reverse; /* Stack summary on top */
+    }
+     .checkout-form-container, .order-summary-container {
+        flex-basis: auto; /* Reset flex basis */
+    }
+    .form-group-row {
+        flex-direction: column; /* Stack first/last name */
+        gap: 0; /* Remove gap when stacking */
+    }
+    .form-group-row .form-group:first-child {
+         margin-bottom: 20px; /* Add margin back when stacked */
+    }
+}
+/* =======================================
+   1. CHECKOUT PAGE LAYOUT (General Structure)
+   ======================================= */
+.checkout-container {
+    /* Simple two-column layout for desktop/tablet */
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    gap: 30px; /* Space between the form and summary */
+}
+
+.checkout-form-section {
+    flex: 2; /* Takes up more space for the form */
+}
+
+.order-summary-section {
+    flex: 1; /* Takes up less space for the summary */
+    padding: 20px;
+    background-color: #f8f8f8; /* Light background for contrast */
+    border-radius: 8px;
+    height: fit-content; /* Only take up necessary height */
+}
+
+/* Shipping Fields */
+.form-group {
+    margin-bottom: 15px;
+    /* Allows side-by-side fields within the form */
+    width: 48%; 
+    display: inline-block;
+}
+
+.form-group.full-width {
+    width: 100%;
+}
+
+/* =======================================
+   2. PAYMENT METHODS STYLING (The New Part)
+   ======================================= */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between each payment option */
+    margin-top: 20px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: flex-start; /* Align content to the top */
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fff;
+    position: relative;
+}
+
+.payment-option:hover {
+    border-color: #007bff; /* Primary color on hover */
+    background-color: #f9f9ff;
+}
+
+/* Style the hidden radio button */
+.payment-option input[type="radio"] {
+    /* Hide the default radio button */
+    opacity: 0; 
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+/* Style the custom indicator */
+.custom-radio {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-right: 15px;
+    display: inline-block;
+    flex-shrink: 0; /* Prevent it from shrinking */
+    transition: all 0.2s ease;
+}
+
+/* Indicator when the option is CHECKED */
+.payment-option input[type="radio"]:checked + .custom-radio {
+    border-color: #007bff; /* Checked border color */
+    background-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3); /* Glow effect for visibility */
+}
+
+.payment-option input[type="radio"]:checked + .custom-radio::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: 6px;
+    border-radius: 50%;
+    background: white; /* Inner dot */
+}
+
+/* Payment description text */
+.payment-info {
+    flex-grow: 1;
+}
+
+.payment-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.payment-info p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* =======================================
+   3. RESPONSIVENESS (Mobile Check)
+   ======================================= */
+@media (max-width: 768px) {
+    .checkout-container {
+        flex-direction: column; /* Stack vertically on smaller screens */
+        margin: 20px 10px;
+    }
+
+    .form-group {
+        width: 100%; /* Full width fields on mobile */
+        display: block;
+    }
+}
+/*
+ * --------------------------------
+ * CHECKOUT LAYOUT AND FORM STYLES
+ * --------------------------------
+ */
+
+/* Main Page Container */
+.checkout-page {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.checkout-page h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    color: #333;
+}
+
+/* Two-Column Layout (Form on Left, Summary on Right) */
+.checkout-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+.checkout-form-container {
+    flex: 2; /* Takes up more space for the form */
+}
+
+.order-summary-container {
+    flex: 1; /* Takes up less space for the summary */
+}
+
+/* Headings within the form */
+.checkout-form-container h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    color: #555;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* Form Groups (Inputs) */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Include padding and border in the element's total width/height */
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    border-color: #007bff; /* Highlight on focus */
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Two fields side-by-side */
+.form-group-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group-row .form-group {
+    flex: 1; /* Make them share space equally */
+}
+
+/* Place Order Button */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background-color: #28a745; /* Green color for success/purchase */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+.btn-primary:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+
+/*
+ * --------------------------------
+ * PAYMENT OPTIONS STYLING
+ * --------------------------------
+ */
+fieldset {
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-size: 1.2em;
+    font-weight: 700;
+    padding: 0 10px;
+    color: #333;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fff;
+    position: relative;
+}
+
+.payment-option:hover {
+    border-color: #007bff; 
+    background-color: #f9f9ff;
+}
+
+/* Hide the default radio button */
+.payment-option input[type="radio"] {
+    opacity: 0; 
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+/* Custom indicator (The visible radio circle) */
+.custom-radio {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-right: 15px;
+    display: inline-block;
+    flex-shrink: 0; 
+    transition: all 0.2s ease;
+}
+
+/* Indicator when CHECKED */
+.payment-option input[type="radio"]:checked + .custom-radio {
+    border-color: #007bff; 
+    background-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3); 
+}
+
+.payment-option input[type="radio"]:checked + .custom-radio::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: 6px;
+    border-radius: 50%;
+    background: white; 
+}
+
+.payment-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.payment-info p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* ==============================
+   ORDER SUCCESS PAGE - PREMIUM UI
+   ============================== */
+
+.success-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: linear-gradient(135deg, #4a533d, #eef3ff);
+  padding: 20px;
+}
+
+.success-box {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 50px 35px;
+  width: 100%;
+  max-width: 550px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.success-icon {
+  font-size: 3.5rem;
+  color: #28a745;
+  margin-bottom: 15px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-box h1 {
+  font-size: 2.2em;
+  color: #333;
+  margin-bottom: -5px;
+  font-weight: 700;
+}
+
+.success-box p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.order-details-summary {
+  background: #767e8d;
+  border-radius: 10px;
+  padding: 20px;
+  border-left: 5px solid #007bff;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.order-details-summary p {
+  margin: 8px 0;
+  font-size: 0.8rem;
+  color: wheat;
+  font-family: cursive;
+}
+
+.order-details-summary strong {
+  color: #1a1919;
+}
+
+/* Payment instruction box */
+.payment-instructions {
+  background: #efc40472;
+  border: 1px dashed #ffbf00;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 0.95em;
+  color: hsl(0, 30%, 96%);
+}
+
+.pending-message h3 {
+  color: #fafaf8;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.bank-details-box,
+.crypto-details-box {
+  background-color: #fff7e0;
+  border: 1px solid #ffe9a8;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 15px 0;
+  font-family: monospace;
+}
+
+.small-note {
+  color: #888;
+  font-size: 0.9em;
+}
+
+/* Buttons layout */
+.success-box .btn {
+  display: inline-block;
+  padding: 14px 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  width: 48%;
+}
+
+.continue-shopping-btn {
+  background-color: #007bff;
+  color: #fff;
+  margin-right: 4%;
+}
+
+.continue-shopping-btn:hover {
+  background-color: #0056b3;
+}
+
+.view-orders-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.view-orders-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .success-box {
+    padding: 35px 20px;
+  }
+
+  .success-box .btn {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .order-details-summary {
+    font-size: 0.95em;
+  }
+
+  .success-box h1 {
+    font-size: 1.8em;
+  }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Details - #ID</title>
+    <link rel="stylesheet" href="/style.css" /> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/vieworder.css" /> 
+</head>
+<body>
+     <header class="fixed">
+    <nav class="nav1 section">
+      <div>
+        <a href="">
+          <img src="/image/aceno2.svg" alt="" class="logo" />
+        </a>
+      </div>
+
+      <div class="search-box">
+        <div class="custom-select">All Categories</div>
+        <input type="search" placeholder="search entire store here...." />
+        <i class="fa-solid fa-magnifying-glass" style="color: gray; font-size: 14px"></i>
+      </div>
+
+    
+
+        <!-- 🔹 Logout Icon -->
+        <div id="logout-container" style="display:none;">
+          <i class="fa-solid fa-right-from-bracket logout-icon" title="Logout"></i>
+        </div>
+
+        <!-- Wishlist -->
+      
+
+      <div class="media">
+        <i class="fa-solid fa-bars" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
+          aria-controls="offcanvasScrolling" style="font-size: 20px; color: #000000"></i>
+
+        <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+          id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+          <div class="offcanvas-header">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+              style="right: 15px; top: 15px; position: absolute"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="custom-select media-select">All Categories</div>
+            <div class="search-boox">
+              <input type="search" placeholder="Search entire store here..." />
+              <i class="fa-solid fa-magnifying-glass" style="color: gray; font-size: 14px"></i>
+            </div>
+            <div class="logReg">
+              <div class="logregdiv">
+                <p><a href="./HTML/logreg.html">Login</a></p>
+                <p>/</p>
+                <p><a href="./HTML/logreg.html">Register</a></p>
+              </div>
+
+              <p><a class="logout" href="./HTML/logreg.html"></a></p>
+            </div>
+            <a href="./html/cart.html">
+              <div class="cart media-cart">
+                <i class="fa fa-shopping-basket"></i>
+                <p class="cart-num">0 item(s)</p>
+              </div>
+            </a>
+            <ul class="media-ul" style="list-style-type: none">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="#">Shop</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="/TML/cart.html">cart(s)</a></li>
+              <li><a href="./TML/about.html">About Us</a></li>
+              <li><a href="/TML/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>  
+    <nav class="nav2" section>
+      <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="">Shop</a></li>
+        <li><a href="">Blog</a></li>
+        <li><a href="/TML/cart.html">Cart(s)</a></li>
+        <li><a href="/TML/about.html">About Us</a></li>
+        <li><a href="">Contact Us</a></li>
+      </ul>
+    </nav>
+    </header>
+    <div class="order-details-wrapper">
+        <header class="order-header">
+            <h2 class="order-title">Order <span id="order-id">#Loading...</span></h2>
+            <p class="order-date-status">
+                Placed on <span id="order-date">...</span> 
+                | Status: <strong id="order-status">Loading...</strong>
+            </p>
+            <a href="/index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Orders List</a>
+        </header>
+
+        <section class="order-details-grid">
+            <div class="items-summary">
+                <h3>Items Ordered</h3>
+                <div id="order-items-container" class="order-items-container">
+                    <p class="loading-message">Loading items...</p>
+                </div>
+            </div>
+
+            <div class="totals-shipping-info">
+                <div class="shipping-address-box box">
+                    <h3>Shipping Address</h3>
+                    <p id="shipping-name">Loading...</p>
+                    <p id="shipping-address">Loading...</p>
+                    <p id="shipping-phone">Loading...</p>
+                </div>
+                
+                <div class="payment-info-box box">
+                    <h3>Payment & Method</h3>
+                    <p><strong>Method:</strong> <span id="payment-method">Loading...</span></p>
+                    <p><strong>Transaction Ref:</strong> <span id="transaction-ref">N/A</span></p>
+                </div>
+
+                <div class="order-totals-box box">
+                    <h3>Order Totals</h3>
+                    <div class="total-line"><span>Subtotal:</span> <span id="subtotal-display">$0.00</span></div>
+                    <div class="total-line"><span>Shipping:</span> <span id="shipping-cost-display">$0.00</span></div>
+                    <div class="total-line grand-total"><span>Grand Total:</span> <strong id="grand-total-display">$0.00</strong></div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="order-footer">
+            <p>Need help? <a href="/contact.html">Contact Support</a> regarding this order.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="/js/vieworder.js"></script>
+</body>
+</html>

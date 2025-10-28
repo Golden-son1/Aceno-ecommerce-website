@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed!</title>
+  <!-- <link rel="stylesheet" href="/css/checkout.css" />  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <style>
+    /* Global Reset and Typography */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: #f0f2f5; /* Light, cool grey background */
+        color: #1f2937; /* Dark text for contrast */
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+    }
+
+    /* Container */
+    .success-page-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Success Box - The Hero Element */
+    .success-box {
+        background: #ffffff;
+        padding: 45px;
+        border-radius: 20px; /* Softer rounded corners */
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 8px 15px -8px rgba(0, 0, 0, 0.08); /* Deep, modern shadow */
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        border: 1px solid #e5e7eb; /* Subtle border for definition */
+    }
+
+    /* Success Icon */
+    .success-icon {
+        font-size: 80px;
+        color: #10b981; /* Premium Emerald Green */
+        margin-bottom: 20px;
+        animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards; /* More professional easing */
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5) rotate(-30deg); opacity: 0; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* Headings and Text */
+    h1 {
+        font-size: 2.5em;
+        color: #1f2937;
+        margin-bottom: 12px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .success-box > p {
+        color: #6b7280; /* Soft grey for body text */
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    /* Order Details Summary */
+    .order-details-summary {
+        background: #f9fbfd; /* Very light background for contrast */
+        border-left: 4px solid #3b82f6; /* Modern Blue Accent */
+        padding: 20px;
+        border-radius: 10px;
+        margin: 30px 0;
+        text-align: left;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Very light inner shadow */
+    }
+
+    .order-details-summary p {
+        margin: 10px 0;
+        font-size: 1em;
+        color: #374151;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .order-details-summary strong {
+        font-weight: 600;
+    }
+
+    /* Payment Instructions - Elevated Card */
+    .payment-instructions {
+        background: #ffffff;
+        border: 1px solid #ffcc00; /* Gold/Warning color for attention */
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 25px;
+        text-align: left;
+        box-shadow: 0 4px 10px rgba(255, 204, 0, 0.1); /* Subtle gold glow */
+    }
+
+    /* Code Snippet */
+    code {
+        background: #e5e7eb;
+        color: #4b5563;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-family: 'Consolas', monospace;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        text-decoration: none;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 50px; /* Pill-shaped buttons */
+        font-weight: 600;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #3b82f6; /* Primary Blue */
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background-color: #2563eb;
+        box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background-color: #6b7280; /* Neutral Grey */
+        color: #fff;
+    }
+
+    .btn-secondary:hover {
+        background-color: #4b5563;
+        box-shadow: 0 6px 12px rgba(107, 114, 128, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .button-group {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 35px;
+    }
+
+    /* Responsiveness for smaller screens */
+    @media (max-width: 550px) {
+        .success-box {
+            padding: 30px 20px;
+            border-radius: 16px;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        .button-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 20px;
+        }
+    }
+</style>
+</head>
+<body>
+  
+  <main class="success-page-container">
+    <div class="success-box">
+      <i class="fas fa-check-circle success-icon"></i>
+      <h1>Order Placed Successfully!</h1>
+      <p>Thank you for your purchase. Below are your order details:</p>
+
+      <div class="order-details-summary">
+        <p><strong>Order ID:</strong> <span id="order-id-display">#...</span></p>
+        <p><strong>Payment Status:</strong> <span id="payment-status-display">Loading...</span></p>
+        <p><strong>Total Paid/Due:</strong> <span id="order-total-display">$0.00</span></p>
+      </div>
+
+      <div id="payment-instructions" class="payment-instructions">
+        <p>Retrieving instructions...</p>
+      </div>
+
+      <div class="button-group">
+        <a href="/" class="btn btn-primary">Continue Shopping</a>
+      <a id="view-order-link" href="#" class="btn btn-secondary">View My Orders</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/order-success.js"></script>
+</body>
+</html>

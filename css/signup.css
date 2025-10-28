@@ -1,0 +1,201 @@
+/* --- Global Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* --- Main Layout --- */
+.auth-card {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* --- Left Side (Video) --- */
+.signup-video {
+  flex: 1;
+  position: relative;
+  min-width: 300px;
+}
+
+.signup-video video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Right Side (Form) --- */
+.auth-form {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.auth-form .muted {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+/* --- Input Fields --- */
+#signup-form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s;
+}
+
+#signup-form input:focus {
+  border-color: #000;
+  outline: none;
+}
+
+/* --- Two Column (First + Last Name) --- */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+/* --- Password Input Wrapper --- */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 40px; /* space for the eye */
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 25px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #aaa;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.password-toggle:hover {
+  color: #000;
+}
+
+
+/* --- Password Requirements --- */
+.password-instructions {
+  font-size: 12px;
+  color: #888;
+  margin-top: -8px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.password-instructions span.valid {
+  color: green;
+}
+
+.password-instructions span.invalid {
+  color: red;
+}
+
+/* --- Button --- */
+#signup-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+#signup-btn:hover {
+  background-color: #333;
+}
+
+/* --- Spinner inside button --- */
+.button-spinner {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+#signup-btn.loading .button-spinner {
+  display: block;
+}
+
+#signup-btn.loading .button-text {
+  visibility: hidden;
+}
+
+/* --- Footer Text --- */
+.switch, .terms {
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.switch a, .terms a {
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .signup-video {
+    display: none;
+  }
+
+  .auth-card {
+    max-width: 450px;
+  }
+}

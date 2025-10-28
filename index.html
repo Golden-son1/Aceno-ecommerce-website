@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reid</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./css/quiuckview.css">
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/helvetica-neue-55" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  </head>
+
+<body>
+   <div id="preloader">
+    <div class="spinner"></div>
+  </div>
+  <!-- EADER -->
+  <header class="fixed">
+    <nav class="nav1 section">
+      <div>
+        <a href="">
+          <img src="/image/aceno2.svg" alt="" class="logo" />
+        </a>
+      </div>
+
+      <div class="search-box">
+        <div class="custom-select">All Categories</div>
+        <input type="search" placeholder="search entire store here...." />
+        <i class="fa-solid fa-magnifying-glass" style="color: gray; font-size: 14px"></i>
+      </div>
+
+         <div class="logCart">
+        <div class="logReg" id="auth-buttons">
+          <div class="logregdiv">
+            <p><a href="/TML/login.html">Login</a></p>
+            <p><a href="/TML/signup.html">Register</a></p>
+          </div>
+        </div>
+
+        <!-- 🔹 Logout Icon -->
+        <div id="logout-container" style="display:none;">
+          <i class="fa-solid fa-right-from-bracket logout-icon" title="Logout"></i>
+        </div>
+
+        <!-- Wishlist -->
+        <div class="wishlist-icon-container">
+          <i class="fa-regular fa-heart" id="open-wishlist-sidebar"></i>
+          <span class="wishlist-tooltip">View Wishlist</span>
+        </div>
+
+        <!-- Cart -->
+        <div class="cart-container">
+          <a href="/TML/cart.html" class="cart-link">
+            <div class="cart">
+              <i class="fa fa-shopping-basket"></i>
+              <p class="cart-num">0 item(s)</p>
+            </div>
+          </a>
+          <span class="cart-tooltip">View Cart</span>
+        </div>
+      </div>
+
+      <div class="media">
+        <i class="fa-solid fa-bars" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
+          aria-controls="offcanvasScrolling" style="font-size: 20px; color: #000000"></i>
+
+        <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+          id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+          <div class="offcanvas-header">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+              style="right: 15px; top: 15px; position: absolute"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="custom-select media-select">All Categories</div>
+            <div class="search-boox">
+              <input type="search" placeholder="Search entire store here..." />
+              <i class="fa-solid fa-magnifying-glass" style="color: gray; font-size: 14px"></i>
+            </div>
+            <div class="logReg">
+              <div class="logregdiv">
+                <p><a href="./HTML/logreg.html">Login</a></p>
+                <p>/</p>
+                <p><a href="./HTML/logreg.html">Register</a></p>
+              </div>
+
+              <p><a class="logout" href="./HTML/logreg.html"></a></p>
+            </div>
+            <a href="./html/cart.html">
+              <div class="cart media-cart">
+                <i class="fa fa-shopping-basket"></i>
+                <p class="cart-num">0 item(s)</p>
+              </div>
+            </a>
+            <ul class="media-ul" style="list-style-type: none">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="#">Shop</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="/TML/cart.html">cart(s)</a></li>
+              <li><a href="./TML/about.html">About Us</a></li>
+              <li><a href="/TML/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>  
+    <nav class="nav2" section>
+      <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="">Shop</a></li>
+        <li><a href="">Blog</a></li>
+        <li><a href="/TML/cart.html">Cart(s)</a></li>
+        <li><a href="/TML/about.html">About Us</a></li>
+        <li><a href="">Contact Us</a></li>
+      </ul>
+    </nav>
+    </header>
+  <section class="section1 section">
+    <div class="euroSec">
+      <h1>Women"s</h1>
+      <p>Big Sale Off Final Sale Items. Caught in the moment!</p>
+      <br /><br />
+      <p><a href="#">Discover Now</a></p>
+    </div>
+    <div class="euroSec">
+      <h1>Men"s</h1>
+      <p>Big Sale Off Final Sale Items. Caught in the moment!</p>
+      <br /><br />
+      <p><a href="#">Discover Now</a></p>
+    </div>
+  </section>
+  <section class="section2 section">
+    <div class="small-img">
+      <img src="/image/back.webp" alt="" />
+      <p>Blackpack</p>
+    </div>
+    <div class="small-img">
+      <img src="/image/ooded.webp" alt="" />
+      <p>Hooded jacket</p>
+    </div>
+    <div class="small-img">
+      <img src="/image/ling.webp" alt="" />
+      <p>Lingerine Women</p>
+    </div>
+    <div class="small-img">
+      <img src="/image/sneaker.webp" alt="" />
+      <p>Sneakers</p>
+    </div>
+    <div class="small-img">
+      <img src="/image/socks.webp" alt="" />
+      <p>Women Socks</p>
+    </div>
+    <div class="small-img">
+      <img src="/image/clot.webp" alt="" />
+      <p>Clothing</p>
+    </div>
+  </section>
+  <hr class="section" />
+  
+<!-- OUR PRODUCTS -->
+  <section class="section3 section">
+    <div class="sec3-title">
+      <h1>Our Products</h1>
+      <p>
+        Contemporary, minimal and modern designs embody the Lavish Alice
+        handwriting
+      </p>
+      <ul>
+        <li><a href="#">Women's</a></li>
+        <li><a href="#">Men's</a></li>
+        <li><a href="#">Kids</a></li>
+        <li><a href="#">Shoes</a></li>
+      </ul>
+    </div>
+
+
+    <!-- our proocucts -->
+   <div class="product-grid">
+
+    <div class="product" data-product-id="1">
+        <div class="img-box">
+            <img src="./image/ig1back.webp" alt="back" class="back" />
+            <img src="./image/ig1front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                
+                 <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Balloon Denim Mini Skirt</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$61.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="2">
+        <div class="img-box">
+            <img src="./image/ig2front.webp" alt="back" class="back" />
+            <img src="./image/ig2frontgan.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+               <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Basic Crop Top With Thin</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$39.99</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="3">
+        <div class="img-box">
+            <img src="./image/ig3back.webp" alt="back" class="back" />
+            <img src="./image/ig3front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+             <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Ribbed Long-Sleeve Top</h3>
+            <div class="stars">★★★★★</div>
+            <p class="price">$45.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="4">
+        <div class="img-box">
+            <img src="./image/ig4back.webp" alt="back" class="back" />
+            <img src="./image/ig4front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                 <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Asymmetric Neckline Top</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$52.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="5">
+        <div class="img-box">
+            <img src="./image/ig5back.webp" alt="back" class="back" />
+            <img src="./image/ig5front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Satin Slip Midi Dress</h3>
+            <div class="stars">★★★★★</div>
+            <p class="price">$89.50</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="6">
+        <div class="img-box">
+            <img src="./image/6back.webp" alt="back" class="back" />
+            <img src="./image/6front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                 <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Warm Snoopy Christmas T-shirt</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$34.99</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="7">
+        <div class="img-box">
+            <img src="./image/7back.webp" alt="back" class="back" />
+            <img src="./image/7front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+              <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Radiate Positivity Graphic Tee</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$29.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="8">
+        <div class="img-box">
+            <img src="./image/8back.webp" alt="back" class="back" />
+            <img src="./image/8front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                <button class="action-btn" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Floral Print Summer Blouse</h3>
+            <div class="stars">★★★★★</div>
+            <p class="price">$55.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="9">
+        <div class="img-box">
+            <img src="./image/9back.webp" alt="back" class="back" />
+            <img src="./image/9front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+              <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Classic Long-Sleeve Crewneck</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$48.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="10">
+        <div class="img-box">
+            <img src="./image/10back.webp" alt="back" class="back" />
+            <img src="./image/10front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+             <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Essential Fleece Hoodie</h3>
+            <div class="stars">★★★★★</div>
+            <p class="price">$75.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="11">
+        <div class="img-box">
+            <img src="./image/11back.webp" alt="back" class="back" />
+            <img src="./image/11front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                 <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Side-Slit Bodycon Dress</h3>
+            <div class="stars">★★★★☆</div>
+            <p class="price">$95.00</p>
+        </div>
+    </div>
+
+    <div class="product" data-product-id="12">
+        <div class="img-box">
+            <img src="./image/12back.webp" alt="back" class="back" />
+            <img src="./image/12front.webp" alt="front" class="front" />
+            <div class="product-actions">
+                <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <button class="action-btn quick-view-btn" data-tooltip="Quick View"><i class="fa-regular fa-eye"></i></button>
+                <button class="action-btn  add-to-cart" data-tooltip="Add to Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>Oversized Knit Sweater</h3>
+            <div class="stars">★★★★★</div>
+            <p class="price">$82.00</p>
+        </div>
+    </div>
+
+</div>
+
+       <!-- 👇 MEN PRODUCTS GRID -->
+<div class="product-grid" id="men-products" style="display:none;">
+  <div class="product">
+    <div class="img-box">
+      <img src="./image/men1front.webp" alt="front" class="front" />
+      <img src="./image/men1back.webp" alt="back" class="back" />
+      <div class="product-actions">
+        <button class="action-btn wishlist-btn" data-tooltip="Add to Wishlist">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <button class="action-btn" data-tooltip="Quick View">
+          <i class="fa-regular fa-eye"></i>
+        </button>
+        <button class="action-btn" data-tooltip="Add to Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </button>
+      </div>
+    </div>
+    <div class="product-info">
+      <h3>Men’s Classic Hoodie</h3>
+      <div class="stars">★★★★☆</div>
+      <p class="price">$45.00</p>
+    </div>
+  </div>
+
+  <!-- Add more men’s products the same way -->
+</div>
+
+
+
+  </section>
+
+  <section class="section4 section">
+    <div class="sec4-div">
+      <p>#Trending Collection 2024</p>
+      <h1>T-shirts For Women</h1>
+    </div>
+  </section>
+  <section class="section5 section">
+    <div class="sec3-title sec5-div">
+      <h1>Follow us On Instagram</h1>
+      <p class="p5">Contemporary, minimal and modern designs embody the Lavish Alice handwriting</p>
+    </div>
+    <div class="sec52-div">
+      <img class="sec4-img" src="./image/intagram1.webp" alt="">
+      <img class="sec4-img" src="./image/intagram2.webp" alt="">
+      <img class="sec4-img" src="./image/intagram3.webp" alt="">
+      <img class="sec4-img" src="./image/intagram4.webp" alt="">
+      <img class="sec4-img" src="./image/intagram5.webp" alt="">
+      <img class="sec4-img" src="./image/intagram3.webp" alt="">
+      <img class="sec4-img"src="./image/intagram1.webp" alt="">
+      <img class="sec4-img" src="./image/intagram2.webp" alt="">
+      <img class="sec4-img" src="./image/intagram5.webp" alt="">
+      <img class="sec4-img" src="./image/intagram4.webp" alt="">
+    </div>
+    <p><a href="#">#Follow us on Instagram</a></p>
+  </section>
+
+   <div id="wishlist-overlay" class="wishlist-overlay"></div>
+  <div id="wishlist-sidebar" class="wishlist-sidebar">
+    <div class="wishlist-header">
+      <h3>Your Wishlist</h3>
+      <button id="close-wishlist-sidebar">&times;</button>
+    </div>
+    <div id="wishlist-items-container" class="wishlist-items">
+      <p>No items yet.</p>
+    </div>
+  </div>
+
+
+   <!-- ===========================
+     QUICK VIEW MODAL
+=========================== -->
+<div class="modal" id="quickview" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document" aria-labelledby="qv-title">
+    <!-- ===== LEFT: PRODUCT IMAGES ===== -->
+    <div class="modal-left">
+      <div class="modal-main-img" id="qv-main-img">
+        <img src="" alt="Product Image" />
+      </div>
+      <div class="thumbs" id="qv-thumbs" role="list">
+        <!-- Thumbnails will be inserted here dynamically -->
+      </div>
+    </div>
+
+    <!-- ===== RIGHT: PRODUCT INFO ===== -->
+    <div class="modal-right">
+      <!-- Header -->
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="font-weight:700;font-size:18px" id="qv-title">Product Title</div>
+        <button class="close-btn" id="qv-close" aria-label="Close quick view">✕</button>
+      </div>
+
+      <!-- Rating -->
+      <div class="rating" id="qv-rating">★★★★★</div>
+
+      <!-- Price -->
+      <div class="muted" id="qv-price">$0.00</div>
+
+      <!-- Description -->
+      <div class="desc" id="qv-desc">This asymmetric polyamide top features a unique, modern design with a flattering silhouette. Its lightweight and durable fabric make it perfect for creating edgy, fashion-forward outfits for various occasions.</div>
+
+      <!-- Color -->
+      <div>
+        <div style="margin-top:10px;font-weight:600;">Color</div>
+        <div class="swatches" id="qv-colors">
+            <!-- <div class="color" style="background:red;" data-img="./image/skirt-red.webp"></div>
+  <div class="color" style="background:blue;" data-img="./image/skirt-blue.webp"></div>
+  <div class="color" style="background:green;" data-img="./image/skirt-green.webp"></div> -->
+          <!-- Colors added by JS -->
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div>
+        <div style="margin-top:10px;font-weight:600;">Size</div>
+        <div class="sizes" id="qv-sizes">
+          <div class="size" data-size="XS">XS</div>
+          <div class="size" data-size="S">S</div>
+          <div class="size" data-size="M">M</div>
+          <div class="size" data-size="L">L</div>
+          <div class="size" data-size="XL">XL</div>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="muted" style="margin-top:8px;">Quantity</div>
+      <div class="qty">
+        <button id="qv-dec" aria-label="Decrease quantity">−</button>
+        <div class="num" id="qv-qty">1</div>
+        <button id="qv-inc" aria-label="Increase quantity">+</button>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta">
+       <button class="btn primary quickview-add-to-cart" id="qv-add">Add to Cart</button>
+        <button class="btn secondary" id="qv-buy">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <footer class="section">
+    <div class="footer-div1">
+      <div class="fd11">
+        <ul>
+          <p>Information</p>
+          <li>About Us</li>
+          <li>Delivery Information</li>
+          <li> Privacy Policy</li>
+          <li>Terms & Conditions</li>
+          <li>Contact Us</li>
+          <li> Returns</li>
+        </ul>
+      </div>
+      <div class="fd11">
+        <ul>
+          <p> Extras</p>
+          <li>Brands</li>
+          <li>Gift Certificates</li>
+          <li>Affiliate</li>
+          <li>Specials</li>
+          <li>Site Map</li>
+          <li>My Account</li>
+        </ul>
+      </div>
+      <div class="fd11" id="moveup">
+        <ul>
+          <p> Contact Us</p>
+          <li>Address:123 Main Street,City, State, Zip Code,Nigeria.</li>
+          <li>Phone: 01234567890</li>
+          <li>Email: demo@example.com</li>
+          <div>
+            <div class="icon-div">
+              <i class="fa-brands fa-twitter"></i>
+            </div>
+            <div class="icon-div">
+              <i class="fa-brands fa-google"></i>
+            </div>
+            <div class="icon-div">
+              <i class="fa-brands fa-facebook-f"></i>
+            </div>
+            <div class="icon-div">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+          </div>
+        </ul>
+      </div>
+      <div class="fd12" id="moveup">
+        <ul>
+          <p>Join Our Newsletter Now</p>
+          <li>Exceptional quality. Ethical factories. Sign up to enjoy free</li>
+          <li> U.S. shipping and returns on your first order.</li>
+          <input type="email" name="" id="finp" placeholder="Enter your email here.....">
+          <button>SUBSCRIBE!</button>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-div2">
+      <div class="fd21">
+        <p>© 2022 Reid Mede With ❤️ By <span style="color: rgba(255, 68, 0, 0.67);">HasThemes</span></p>
+
+        <ul>
+          <li>Order History</li>
+          <li>Wish List</li>
+          <li>Newsletter</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+
+
+<script src="index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script type="module" src="./JS/cart.js"></script>
+  <script type="module" src="/JS/main.js"></script>
+  
+
+  <!--  -->
+
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCGGYgvr2huD6L65G56pCeOIE_MMzc3fXQ",
+      authDomain: "reid-fashion.firebaseapp.com",
+      projectId: "reid-fashion",
+      storageBucket: "reid-fashion.firebasestorage.app",
+      messagingSenderId: "680159626729",
+      appId: "1:680159626729:web:aaa639eff3a9d84ba5b778"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const authButtons = document.getElementById("auth-buttons");
+    const logoutContainer = document.getElementById("logout-container");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authButtons.style.display = "none";
+        logoutContainer.style.display = "block";
+      } else {
+        authButtons.style.display = "block";
+        logoutContainer.style.display = "none";
+      }
+    });
+
+    // 🔹 Logout
+    document.querySelector(".logout-icon").addEventListener("click", async () => {
+      await signOut(auth);
+      alert("You’ve been logged out.");
+      window.location.reload();
+    });
+
+    // 🔹 Add-to-Cart Protection
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".add-to-cart") || e.target.closest(".quickview-add-to-cart")) {
+        e.preventDefault();
+        const user = auth.currentUser;
+        if (!user) {
+          alert("🛒 Please sign up or log in to continue.");
+          window.location.href = "/TML/signup.html";
+          return;
+        }
+        console.log("✅ User logged in, proceed with add to cart.");
+      }
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aceno — Shop (replica)</title>
+
+<!-- Basic reset + sensible defaults -->
+<style>
+  :root{
+    --bg: #f7f6f4;
+    --card: #ffffff;
+    --muted: #7b7b7b;
+    --accent: #1f6feb;
+    --accent-2: #f25e5e;
+    --radius: 12px;
+    --gap: 20px;
+    --max-width: 1200px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background:var(--bg);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+    padding:24px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .container{
+    max-width:var(--max-width);
+    width:100%;
+    background:transparent;
+  }
+
+  /* Top nav (simplified) */
+  .topbar{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .brand{
+    font-weight:700;
+    letter-spacing:1px;
+    font-size:20px;
+  }
+  .top-actions{margin-left:auto; display:flex; gap:8px; align-items:center}
+  .search{
+    flex:1;
+    max-width:420px;
+  }
+  .search input{
+    width:100%;
+    padding:10px 12px;
+    border-radius:999px;
+    border:1px solid #e6e6e6;
+    background:white;
+  }
+
+  /* Layout: sidebar + main */
+  .layout{
+    display:grid;
+    grid-template-columns: 280px 1fr;
+    gap:var(--gap);
+  }
+
+  /* Sidebar */
+  .sidebar{
+    background:var(--card);
+    padding:18px;
+    border-radius:var(--radius);
+    border:1px solid #e9e9e9;
+    height:fit-content;
+  }
+  .filter-group{margin-bottom:18px}
+  .filter-group h4{margin:0 0 10px 0; font-size:14px; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid #eaeaea;
+    font-size:13px;
+    background:transparent;
+    cursor:pointer;
+  }
+  .chip.active{background:var(--accent); color:white; border-color:transparent}
+
+  .sidebar a{display:block; color:#555; margin:6px 0; text-decoration:none; font-size:14px}
+
+  /* Main area */
+  .main{
+    min-height:400px;
+  }
+
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .toolbar-left{display:flex; align-items:center; gap:12px}
+  .view-toggle button{
+    border:1px solid #e6e6e6;
+    background:white;
+    padding:8px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+
+  /* Product grid */
+  .products{
+    display:grid;
+    gap:22px;
+    grid-template-columns: repeat(3, 1fr); /* default 3 columns */
+  }
+
+  /* Cards */
+  .product{
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #eee;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .product:hover{ transform:translateY(-6px); box-shadow:0 8px 30px rgba(15,15,15,0.06); }
+
+  /* image container keeps consistent ratio */
+  .media{
+    width:100%;
+    aspect-ratio: 3 / 4;
+    display:block;
+    background:#f2f2f2;
+    position:relative;
+  }
+  .media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* badges on image */
+  .badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    padding:6px 8px;
+    background:var(--accent-2);
+    color:white;
+    font-size:12px;
+    border-radius:8px;
+    font-weight:600;
+  }
+  .badge.featured{background:#2b9aef}
+  .badge.out{background:#9aa3a8}
+
+  .wishlist{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:rgba(255,255,255,0.85);
+    border-radius:999px;
+    padding:6px;
+    border:1px solid #eee;
+    cursor:pointer;
+  }
+
+  .product-body{padding:14px; display:flex; flex-direction:column; gap:10px; flex:1}
+  .meta{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted)}
+  .title{font-weight:600; color:#222; font-size:15px}
+  .price{font-weight:700}
+  .price .old{ text-decoration:line-through; color:var(--muted); font-weight:500; margin-left:8px; font-size:13px}
+  .rating{display:flex; gap:4px; align-items:center; color:#f3b000}
+
+  .card-footer{margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px}
+  .btn{
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid #e6e6e6;
+    background:transparent;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .btn.primary{background:var(--accent); color:white; border-color:transparent}
+
+  /* Responsive rules */
+  @media (max-width: 1000px){
+    .layout{ grid-template-columns: 1fr; }
+    .sidebar{ order:2; }
+    .products{ grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width:640px){
+    body{ padding:12px }
+    .products{ grid-template-columns: 1fr; }
+    .search{ display:none; }
+    .topbar{gap:8px}
+  }
+
+  /* small helper styles (skeleton & empty) */
+  .skeleton{background:linear-gradient(90deg,#eee,#f7f7f7,#eee); animation: shimmer 1.1s linear infinite; border-radius:8px}
+  @keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="brand">ACENO</div>
+      <div class="search">
+        <input type="search" placeholder="Search products..." aria-label="Search products">
+      </div>
+      <div class="top-actions">
+        <button title="Cart" class="btn">Cart</button>
+        <button title="Profile" class="btn">Sign in</button>
+      </div>
+    </div>
+
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Filters">
+        <div class="filter-group">
+          <h4>Product categories</h4>
+          <a href="#">Accessories</a>
+          <a href="#">Clothing</a>
+          <a href="#">New Arrivals</a>
+          <a href="#">Summer Collection</a>
+          <a href="#">Tops</a>
+        </div>
+
+        <div class="filter-group">
+          <h4>Filter by Color</h4>
+          <div class="chips" role="list">
+            <button class="chip" data-filter="black">Black</button>
+            <button class="chip" data-filter="blue">Blue</button>
+            <button class="chip" data-filter="white">White</button>
+            <button class="chip" data-filter="red">Red</button>
+            <button class="chip" data-filter="green">Green</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Filter by Size</h4>
+          <div class="chips">
+            <button class="chip">XS</button>
+            <button class="chip">S</button>
+            <button class="chip">M</button>
+            <button class="chip">L</button>
+            <button class="chip">XL</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Product Brands</h4>
+          <a href="#">Aceno</a>
+          <a href="#">Bally</a>
+          <a href="#">Nike</a>
+        </div>
+
+        <div class="filter-group">
+          <h4>Product tags</h4>
+          <div class="chips">
+            <button class="chip">Bralette</button>
+            <button class="chip">Blazer</button>
+            <button class="chip">Denim</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div>Showing <strong>1–15</strong> of 39 results</div>
+          </div>
+          <div class="toolbar-right" style="display:flex; gap:10px; align-items:center;">
+            <div class="view-toggle" aria-label="View options">
+              <button id="grid-3" title="3 columns">☷</button>
+              <button id="grid-4" title="4 columns">☰</button>
+            </div>
+            <div>
+              <label>
+                Sort:
+                <select id="sort">
+                  <option value="default">Default sorting</option>
+                  <option>Price: low to high</option>
+                  <option>Price: high to low</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <section class="products" id="products" aria-live="polite">
+          <!-- PRODUCT 1 -->
+          <article class="product" data-tags="featured,top,blue">
+            <div class="media">
+              <span class="badge featured">Featured</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="Blue sports top">
+            </div>
+            <div class="product-body">
+              <div class="meta">
+                <div class="rating">★★★★★ <small style="color:var(--muted); margin-left:6px">5 reviews</small></div>
+              </div>
+              <div class="title">Bra Sports Top Teal</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="price">$110.00</div>
+              </div>
+
+              <div class="card-footer">
+                <button class="btn">View</button>
+                <button class="btn primary">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 2 - sale -->
+          <article class="product" data-tags="sale,top">
+            <div class="media">
+              <span class="badge" style="background:#f7a600">-30%</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1520974735194-0b2aa6ea6a9d?q=80&w=800&auto=format&fit=crop" alt="Striped top">
+            </div>
+            <div class="product-body">
+              <div class="meta"><div class="rating">★★★★☆ <small style="color:var(--muted); margin-left:6px">5 reviews</small></div></div>
+              <div class="title">Bralette Super Stretch Cotton</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="price"><span>$60.00</span> <span class="old">$80.00</span></div>
+              </div>
+              <div class="card-footer">
+                <button class="btn">View</button>
+                <button class="btn primary">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 3 - out of stock -->
+          <article class="product" data-tags="out,jeans">
+            <div class="media">
+              <span class="badge out">Out of stock</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=800&auto=format&fit=crop" alt="Denim skirt">
+            </div>
+            <div class="product-body">
+              <div class="meta"><div class="rating">★★★★★ <small style="color:var(--muted); margin-left:6px">5 reviews</small></div></div>
+              <div class="title">Balloon Denim Mini Skirt</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="price">$51.00</div>
+              </div>
+              <div class="card-footer">
+                <button class="btn">View</button>
+                <button class="btn" disabled style="opacity:.6">Notify me</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- more product cards: duplicate pattern for demonstration -->
+          <article class="product" data-tags="top,beige">
+            <div class="media">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop" alt="beige top">
+            </div>
+            <div class="product-body">
+              <div class="meta"><div class="rating">★★★★☆ <small style="color:var(--muted); margin-left:6px">3 reviews</small></div></div>
+              <div class="title">Asymmetric Neckline Top</div>
+              <div class="price">$71.00</div>
+              <div class="card-footer">
+                <button class="btn">View</button>
+                <button class="btn primary">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-tags="top,orange">
+            <div class="media">
+              <span class="badge featured">Featured</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1542060748-1b6a5d9a95f8?q=80&w=800&auto=format&fit=crop" alt="orange top">
+            </div>
+            <div class="product-body">
+              <div class="meta"><div class="rating">★★★★★ <small style="color:var(--muted); margin-left:6px">5 reviews</small></div></div>
+              <div class="title">Asymmetric Polyamide Top</div>
+              <div class="price">$90.00</div>
+              <div class="card-footer">
+                <button class="btn">View</button>
+                <button class="btn primary">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-tags="denim,light">
+            <div class="media">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1543087906-451a6d80f58b?q=80&w=800&auto=format&fit=crop" alt="light denim set">
+            </div>
+            <div class="product-body">
+              <div class="meta"><div class="rating">★★★★★ <small style="color:var(--muted); margin-left:6px">5 reviews</small></div></div>
+              <div class="title">Balloon Denim Mini Skirt</div>
+              <div class="price">$55.00</div>
+              <div class="card-footer">
+                <button class="btn">View</button>
+                <button class="btn primary">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+<!-- Minimal JS for view toggles and chip interaction -->
+<script>
+  (function(){
+    const products = document.getElementById('products');
+    const btn3 = document.getElementById('grid-3');
+    const btn4 = document.getElementById('grid-4');
+
+    btn3.addEventListener('click', ()=> {
+      products.style.gridTemplateColumns = 'repeat(3,1fr)';
+      document.documentElement.style.setProperty('--gap','20px');
+    });
+    btn4.addEventListener('click', ()=> {
+      products.style.gridTemplateColumns = 'repeat(4,1fr)';
+      document.documentElement.style.setProperty('--gap','18px');
+    });
+
+    // chip toggles
+    document.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click', (e)=>{
+        chip.classList.toggle('active');
+        // placeholder: you can collect active chips to filter products
+        const active = Array.from(document.querySelectorAll('.chip.active')).map(c=>c.dataset.filter).filter(Boolean);
+        if(!active.length){
+          // no filter: show all
+          document.querySelectorAll('.product').forEach(p=>p.style.display='flex');
+          return;
+        }
+        // simple filter by data-tags
+        document.querySelectorAll('.product').forEach(p=>{
+          const tags = (p.dataset.tags || '').split(',').map(s=>s.trim());
+          // show product if it matches ANY active tag
+          const matches = active.some(a=>tags.includes(a));
+          p.style.display = matches ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // wishlist (demo toggles heart)
+    document.querySelectorAll('.wishlist').forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        btn.textContent = btn.textContent.trim() === '♡' ? '♥' : '♡';
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>

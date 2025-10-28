@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout</title>
+    <!-- <link rel="stylesheet" href="../style.css" />  -->
+     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/checkout.css" />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://js.paystack.co/v1/inline.js"></script> 
+</head>
+<body>
+   <header class="fixed">
+    <nav class="nav1 section">
+      <div>
+        <a href="">
+          <img src="/image/aceno2.svg" alt="" class="logo" />
+        </a>
+      </div>
+
+      <div class="search-box">
+        <div class="custom-select">All Categories</div>
+        <input type="search" placeholder="search entire store here...." />
+        <i class="fa-solid fa-magnifying-glass" style="color: gray; font-size: 14px"></i>
+      </div>
+
+    
+
+        <!-- 🔹 Logout Icon -->
+        <div id="logout-container" style="display:none;">
+          <i class="fa-solid fa-right-from-bracket logout-icon" title="Logout"></i>
+        </div>
+
+        <!-- Wishlist -->
+      
+
+      <div class="media">
+        <i class="fa-solid fa-bars" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
+          aria-controls="offcanvasScrolling" style="font-size: 20px; color: #000000"></i>
+
+        <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+          id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+          <div class="offcanvas-header">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+              style="right: 15px; top: 15px; position: absolute"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="custom-select media-select">All Categories</div>
+            <div class="search-boox">
+              <input type="search" placeholder="Search entire store here..." />
+              <i class="fa-solid fa-magnifying-glass" style="color: gray; font-size: 14px"></i>
+            </div>
+            <div class="logReg">
+              <div class="logregdiv">
+                <p><a href="./HTML/logreg.html">Login</a></p>
+                <p>/</p>
+                <p><a href="./HTML/logreg.html">Register</a></p>
+              </div>
+
+              <p><a class="logout" href="./HTML/logreg.html"></a></p>
+            </div>
+            <a href="./html/cart.html">
+              <div class="cart media-cart">
+                <i class="fa fa-shopping-basket"></i>
+                <p class="cart-num">0 item(s)</p>
+              </div>
+            </a>
+            <ul class="media-ul" style="list-style-type: none">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="#">Shop</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="/TML/cart.html">cart(s)</a></li>
+              <li><a href="./TML/about.html">About Us</a></li>
+              <li><a href="/TML/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>  
+    <nav class="nav2" section>
+      <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="">Shop</a></li>
+        <li><a href="">Blog</a></li>
+        <li><a href="/TML/cart.html">Cart(s)</a></li>
+        <li><a href="/TML/about.html">About Us</a></li>
+        <li><a href="">Contact Us</a></li>
+      </ul>
+    </nav>
+    </header>
+
+    <main class="section checkout-page">
+        <h1>Checkout</h1>
+
+        <div class="checkout-container">
+            <div class="checkout-form-container">
+                <form id="checkout-form">
+                    
+                    <h2>Contact Information</h2>
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="Your email"
+                            readonly
+                            required
+                        />
+                    </div>
+
+                    <h2>Shipping Address</h2>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="firstName">First name</label>
+                            <input type="text" id="firstName" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last name</label>
+                            <input type="text" id="lastName" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input
+                            type="text"
+                            id="address"
+                            class="form-control"
+                            placeholder="123 Main St"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" class="form-control" required />
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" class="form-control" placeholder="California" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="zipCode">ZIP Code</label>
+                            <input type="text" id="zipCode" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (optional)</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            class="form-control"
+                            placeholder="(+234) ..."
+                        />
+                    </div>
+
+                    <fieldset>
+                        <legend>Payment Method</legend>
+                        <div class="payment-methods">
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Cash on Delivery" required>
+                                <span class="custom-radio"></span>
+                                <div class="payment-info">
+                                    <h4>Cash on Delivery</h4>
+                                    <p>Pay with cash when you receive your order.</p>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Direct Bank Transfer" required checked>
+                                <span class="custom-radio"></span>
+                                <div class="payment-info">
+                                    <h4>Direct Bank Transfer</h4>
+                                    <p>Transfer the funds directly to our bank account.</p>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Paystack" required>
+                                <span class="custom-radio"></span>
+                                <div class="payment-info">
+                                    <h4>💳 Paystack (Card, Bank, USSD)</h4>
+                                    <p>Pay securely using your bank card, account, or USSD via Paystack.</p>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Crypto" required>
+                                <span class="custom-radio"></span>
+                                <div class="payment-info">
+                                    <h4>💰 Crypto Payment</h4>
+                                    <p>Details will be provided after placing order.</p>
+                                </div>
+                            </label>
+
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" id="place-order-btn" class="btn btn-primary">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+
+            <div class="order-summary-container">
+                <h2>Order Summary</h2>
+                <div id="order-summary-list">
+                    <p>Loading your cart...</p>
+                </div>
+
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="order-subtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Delivery</span>
+                        <span id="order-delivery">$10.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total</span>
+                        <span id="order-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer></footer>
+
+    <script type="module">
+        // This is where your external script (checkout.js) will import
+        // the required Firebase modules using the paths below.
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"; 
+        import { getAuth } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js";
+        import { getFirestore, collection, query, getDocs, onSnapshot, addDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+        
+        // Expose them globally if needed, though they should be imported directly in checkout.js
+    </script>
+
+
+    <script src="https://js.paystack.co/v1/inline.js"></script> 
+<script type="module" src="/js/checkout.js"></script>
+ 
+
+</body>
+</html>  

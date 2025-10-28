@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Reid Fashion</title>
+  <link rel="stylesheet" href="/css/signup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <!-- LEFT SIDE: IMAGE -->
+     <div class="signup-video">
+  <video autoplay muted loop playsinline>
+    <source src="/image/videoss.webm" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+
+      <!-- RIGHT SIDE: FORM -->
+      <div class="auth-form">
+        <h2>Create Your Account</h2>
+        <p class="muted">Sign up to explore fashion trends and get exclusive offers.</p>
+
+        <form id="signup-form">
+          <div class="form-row">
+            <input id="firstName" type="text" placeholder="First Name" required>
+            <input id="lastName" type="text" placeholder="Last Name" required>
+          </div>
+
+          <input id="email" type="email" placeholder="Email Address" required>
+          <input id="phone" type="tel" placeholder="Phone Number" required>
+        <div class="password-wrapper">
+  <input 
+    type="password" 
+    id="password" 
+    placeholder="Enter your password" 
+    required 
+  >
+  <i class="fa-solid fa-eye password-toggle"></i>
+
+  <div class="password-instructions">
+    <span id="length" class="invalid">At least 8 characters</span><br>
+    <span id="upper" class="invalid">At least one uppercase letter</span><br>
+    <span id="number" class="invalid">At least one number</span>
+  </div>
+</div>
+
+
+         <button id="signup-btn" type="submit">
+  <span class="button-text">Sign Up</span>
+  <span class="button-spinner"></span>
+</button>
+
+          <p class="terms">By signing up, you agree to our <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</p>
+        </form>
+
+        <p class="switch">Already have an account? <a href="./login.html">Log in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple password length validation
+    document.getElementById("signup-form").addEventListener("submit", e => {
+      const pass = document.getElementById("password").value;
+      if (pass.length < 6) {
+        e.preventDefault();
+        alert("Password must be at least 6 characters long!");
+      }
+    });
+  </script>
+<script type="module" src="/JS/signup.js"></script>
+
+</body>
+</html>

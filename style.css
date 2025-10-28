@@ -1,0 +1,1723 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", sans-serif;
+  text-decoration: none;
+}
+  :root{
+      --bg: #fbf9f6;
+      --text: #2f3640;
+      --muted: #7e8790;
+      --accent: #1f2937;
+      --container: 1100px;
+    }
+  /* ... Your existing CSS for body and preloader ... */
+
+body {
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: var(--text);
+    background: var(--bg);
+    /* Add smooth transition for the movement and opacity */
+    transition: opacity 3s ease-out, transform 7.5s ease-out; 
+}
+
+/* 🆕 NEW CLASS FOR THE SLOPPY/SMOOTH ENTRANCE */
+.content-hidden {
+    /* Initial state: Invisible and slightly pushed down */
+    opacity: 0;
+    transform: translateY(30px); /* Adjust the value for the "sloppy" effect */
+}
+
+/* --- PRELOADER STYLES (Existing) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Increase transition time slightly to sync with content load */
+    transition: opacity 1.0s ease-in-out, visibility 1.0s ease-in-out; 
+}
+
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    /* Add a small delay for the preloader to disappear before content appears */
+    transition-delay: 0.2s; 
+}
+/* ... Rest of your existing CSS ... */
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3; /* Light grey circle */
+  border-top: 5px solid orangered; /* Loader color */
+  border-radius: 50%;
+  animation: spin 2s linear infinite; /* Applies the spin animation */
+}
+
+/* Keyframes for the spinning animation */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.fixed {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background-color: white;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/*          FiRST EADER  */
+.nav1 {
+  width: 100% !important;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px 0;
+  margin: 0;
+}
+
+.search-box {
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  width: 40%;
+  display: flex;
+  align-items: center;
+  height: 45px;
+  padding: 0 8px;
+}
+
+.search-box input[type="search"] {
+  border: none;
+  outline: none;
+  font-size: 12px;
+  padding: 5px;
+  font-weight: 400;
+  width: 75%;
+  color: gray;
+}
+
+.custom-select {
+  border: none;
+  background: transparent;
+  padding: 12px 5px;
+  width: 25%;
+  outline: none;
+  background-color: rgb(246, 246, 246);
+  font-size: 12px;
+  font-weight: 400;
+  color: gray;
+  height: 100%;
+  border-right: 1px solid #ccc;
+  cursor: pointer;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.logCart {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logReg {
+  display: flex;
+  align-items: center !important;
+  gap: 5px;
+  padding-top: 10px;
+}
+
+.logregdiv {
+  display: flex;
+  align-items: center !important;
+  gap: 5px;
+}
+
+.logout {
+  cursor: pointer;
+}
+
+.logReg p {
+  font-size: 12px;
+  font-weight: 400;
+  color: gray;
+  margin-top: 1rem;
+}
+/* 🔹 Logout Icon Styling */
+.logout-icon {
+  position: fixed;
+  top: 18px;
+  right: 225px;
+  font-size: 20px;
+  color: #333;
+  cursor: pointer;
+  background: #fff;
+  border-radius: 50%;
+  padding: 8px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2000;
+  transition: all 0.3s ease;
+}
+
+.logout-icon:hover {
+  color: #ff4c29;
+  transform: scale(1.1);
+  box-shadow: 0 3px 10px rgba(255, 76, 41, 0.3);
+}
+
+.logReg p a {
+  font-size: 12px;
+  font-weight: 400;
+  color: gray;
+  text-decoration: none;
+}
+
+.logReg p a:hover {
+  color: orangered;
+}
+
+.nav1 a {
+  text-decoration: none;
+  
+}
+
+.cart {
+  border: 1px solid #ccc;
+  border-radius: 35px;
+  display: flex;
+  align-items: center;
+  padding: 8px 18px;
+  gap: 8px;
+}
+
+.cart i {
+  padding-top: 3px;
+  font-size: 16px;
+  color: gray;
+}
+
+.cart p {
+  font-size: 12px;
+  font-weight: 400;
+  color: gray;
+  margin: 0;
+  padding-top: 3px;
+}
+
+.media {
+  display: none !important;
+}
+
+.cart-container {
+  position: relative;
+}
+
+.cart-tooltip {
+  visibility: hidden;
+  width: 90px;
+  background-color: #555;
+  color: #fff;
+  font-size: 10px;
+  text-align: center;
+  border-radius: 6px;
+  padding: 2px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 65%;
+  margin-left: -60px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cart-container:hover .cart-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cart-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+
+/*  header two begins */
+.nav2 {
+  width: 100%;
+  margin: auto;
+  margin-top: 0.5rem;
+  padding: 15px 0;
+  background-color: rgb(36, 36, 36);
+}
+
+.nav2 ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style-type: none;
+  gap: 5rem;
+  margin: 0;
+}
+
+.nav2 ul li a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.media-ul {
+  display: block;
+  line-height: 2;
+  padding-top: 1rem;
+  text-align: start;
+  margin-left: -1rem;
+}
+
+.media-ul li a {
+  text-decoration: none;
+  color: gray;
+}
+
+.section1 {
+  margin-top: 10rem;
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.euroSec {
+  width: 40%;
+  height: 100%;
+  padding: 12rem 2rem;
+  text-align: center;
+  line-height: 2;
+  position: relative;
+}
+
+.euroSec::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(72, 72, 72, 0);
+  transition: background-color 0.3s ease;
+  pointer-events: none;
+}
+
+.euroSec:hover::before {
+  background-color: rgba(36, 36, 36, 0.701);
+}
+
+.euroSec:nth-child(1) {
+  background-image: url("/image/women2.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.euroSec:nth-child(2) {
+  background-image: url("/image/men.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.euroSec h1 {
+  font-size: 48px;
+  color: #ffffff;
+  font-family: "Helvetica Neue", sans-serif;
+}
+
+.euroSec p {
+  font-size: 18px;
+  color: #ffffff;
+  font-family: "Helvetica Neue", sans-serif;
+  font-weight: 400;
+}
+
+.euroSec p a {
+  font-size: 18px;
+  color: #ffffff;
+  font-family: "Helvetica Neue", sans-serif;
+  text-decoration: underline 2px solid white;
+}
+
+.euroSec p a:hover {
+  color: orangered;
+  text-decoration: underline 2px solid rgba(255, 68, 0, 0.67);
+}
+
+/* SECTION  TWO 2 STARTS */
+.section2 {
+  width: 80%;
+  margin: 2rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  padding: 10px 0 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+.section2 .small-img {
+  text-align: center;
+  margin: 0;
+  cursor: pointer;
+  flex: 0 0 auto;
+  white-space: normal;
+}
+
+.section2::-webkit-scrollbar {
+  display: none;
+}
+
+.section2 .small-img p {
+  color: gray;
+  padding-top: 10px;
+}
+
+.section2 .small-img p:hover {
+  color: #000000e2;
+  transition: color 0.7s ease;
+}
+
+hr {
+  height: 10px;
+  width: 85%;
+  margin: 1rem auto !important;
+  color: rgba(128, 128, 128, 0.888) !important;
+  opacity: 0.8;
+}
+
+/* SECtION TREE STArTS 3 */
+.section3 {
+  margin-top: 2rem;
+}
+
+.section3 .sec3-title {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.section3 .sec3-title h1 {
+  font-size: 60px;
+  font-weight: 700;
+}
+
+.section3 .sec3-title p {
+  font-size: 14px;
+  color: rgb(146, 143, 143);
+  margin-bottom: 1rem;
+  /* font-weight: 400; */
+
+}
+
+.section3 .sec3-title ul {
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  gap: 2.4rem;
+  list-style-type: none;
+  padding: 0;
+}
+
+.section3 .sec3-title ul li a {
+  font-size: 15px;
+  color: gray;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.section3 .sec3-title ul li #womenLink {
+  color: #ff44008d;
+}
+
+.section3 .sec3-title ul li a:hover {
+  /* color: #ff44008d; */
+  color: orangered;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  width: 89%;
+  margin: auto;
+}
+
+/* PRODUCT CARD */
+.product {
+  position: relative;
+  background: #fff;
+  text-align: center;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 251px rgba(0, 0, 0, 0.1);
+}
+
+.img-box {
+  position: relative;
+  width: 100%;
+  height: 397px;
+  overflow: hidden;
+  /* border-radius: 10px; */
+}
+
+.img-box img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  left: 0;
+  top: 0;
+  transition: opacity 0.4s ease;
+}
+
+.img-box .back {
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+  inset: 0;
+  position: absolute;
+}
+
+.product:hover .back {
+  opacity: 1;
+}
+
+.product:hover .front {
+  opacity: 0;
+}
+
+.product:hover img {
+  transform: scale(1.05);
+  transition: transform 0.5s ease;
+}
+
+/* Action */
+.product-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.action-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover effect */
+.action-btn:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* === ICON VISIBILITY RULES === */
+.action-btn:not(.always-visible) {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+/* === TOOLTIP STYLE === */
+.action-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 110%;
+  top: 50%;
+  transform: translateY(-50%) scale(0.9);
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(-5px);
+}
+
+/* wen overed sow icons */
+.product:hover .action-btn:not(.always-visible) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sow icon on over */
+.product:hover.product-actions {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* PRODUCT INFo */
+.product-info {
+  padding: 15px;
+  line-height: 1.5;
+}
+
+.product-info h3 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 14px;
+}
+
+.price {
+  font-weight: bold;
+  color: orangered;
+}
+
+/* section3 ends */
+
+/* section4 styling start  */
+.section4 {
+  width: 100%;
+  margin-top: 4rem;
+}
+
+.section4 .sec4-div {
+  width: 83%;
+  margin: auto;
+  background-image: url('./image/coler.webp');
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 9rem;
+  text-align: center;
+  position: relative;
+  line-height: 1.5;
+}
+
+.section4 .sec4-div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(36, 36, 36, 0);
+  transition: background-color 0.5s ease;
+  pointer-events: none;
+}
+
+.section4 .sec4-div:hover::before {
+  background-color: rgba(36, 36, 36, 0.409);
+}
+
+.section4 .sec4-div p {
+  font-size: 20px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.section4 .sec4-div h1 {
+  font-size: 68px;
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+/* --- Wishlist Item Interactivity --- */
+
+/* Makes the main item area in the sidebar look clickable */
+.wishlist-item-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Removes underline if we use an anchor tag */
+    color: inherit;      /* Keeps the text color normal */
+    flex-grow: 1;        /* Allows this area to take up available space */
+    cursor: pointer;
+}
+
+/* SECTTION$ ENDS */
+/* SECTION5 STARTS */
+.section5 {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sec5-div {
+  text-align: center;
+  line-height: 1 !important;
+  padding-bottom: 1rem;
+}
+
+.sec5-div .p5 {
+  font-size: 10px !important;
+  color: gray;
+}
+
+.sec52-div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 85%;
+  margin: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.sec4-img {
+  width: 250px;
+  height: auto;
+  transition: filter 0.5s ease;
+  margin-bottom: 1rem;
+}
+
+.sec4-img:hover {
+  filter: brightness(30%);
+}
+
+.sec52-div::-webkit-scrollbar {
+  display: none;
+}
+
+.sec52-div .icon {
+  position: absolute;
+  top: 50%;
+  font-size: 40px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.sec52-div:hover .icon {
+  opacity: 1;
+}
+
+.sec52-div .icon.left {
+  left: 0;
+}
+
+.sec52-div .icon.right {
+  right: 0;
+}
+
+.section5 p a {
+  text-decoration: none;
+  font-size: 12px;
+  color: gray;
+}
+
+.section p a:hover {
+  color: rgba(255, 68, 0, 0.655);
+}
+
+/* section6 ends  */
+/* footer begins */
+footer {
+  width: 90%;
+  margin: auto;
+  height: 60vh;
+  position: relative;
+}
+
+.footer-div1 {
+  width: 100%;
+  height: 90%;
+  position: absolute;
+  top: 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.74);
+  border-top: 1px solid rgba(128, 128, 128, 0.74);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding-right: 10px;
+}
+
+.footer-div1 .fd11 p {
+  font-size: 15px;
+  color: #000000;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.footer-div1 .fd11 ul {
+  list-style-type: none;
+  text-align: justify;
+  line-height: 3 !important;
+  align-items: flex-start;
+}
+
+.footer-div1 .fd11 ul li {
+  font-size: 11px;
+  font-weight: 400;
+  color: gray;
+  cursor: pointer;
+}
+
+.footer-div1 .fd11 ul li:hover {
+  color: rgba(255, 68, 0, 0.484);
+}
+
+.footer-div1 .fd11 ul div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.footer-div1 .fd11 ul div .icon-div {
+  height: 2rem;
+  width: 2rem;
+  border: 1px solid rgba(128, 128, 128, 0.464);
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: gray;
+}
+
+.footer-div1 .fd11 ul div .icon-div:hover {
+  color: #ffffff !important;
+  background-color: rgb(36, 36, 36);
+}
+
+#moveup {
+  margin-top: -4rem;
+}
+
+.footer-div1 .fd12 p {
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.footer-div1 .fd12 ul {
+  list-style-type: none;
+  text-align: justify;
+  line-height: 3 !important;
+}
+
+.footer-div1 .fd12 ul li {
+  font-size: 10px;
+  font-weight: 400;
+  color: gray;
+  cursor: pointer;
+}
+
+.footer-div1 .fd12 ul li:hover {
+  color: rgba(255, 68, 0, 0.484);
+}
+
+.footer-div1 .fd12 ul input {
+  font-size: 10px;
+  font-weight: 400;
+  color: gray;
+  cursor: pointer;
+  width: 100%;
+
+  border: 1px solid gray;
+  border-radius: 7px;
+  margin-top: 8px;
+  outline: none;
+  padding: 5px;
+}
+
+.footer-div1 .fd12 ul button {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  ;
+  cursor: pointer;
+  border-radius: 5px;
+  width: 100%;
+  border: none;
+  margin-top: 8px;
+  background-color: rgb(36, 36, 36);
+}
+
+.footer-div1 .fd12 ul button:hover {
+  background-color: orange;
+}
+
+
+
+.footer-div2 {
+  width: 100%;
+  height: 10%;
+  position: absolute;
+  bottom: 0;
+}
+
+.footer-div2 .fd21 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.footer-div2 .fd21 p {
+  font-size: 12px;
+  color: #000000;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.footer-div2 .fd21 ul {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style-type: none;
+  cursor: pointer;
+}
+
+.footer-div2 .fd21 ul li {
+  font-size: 11px;
+  color: gray;
+  font-weight: 400;
+}
+
+.footer-div2 .fd21 ul li:hover {
+  color: rgba(255, 68, 0, 0.689);
+}
+
+/* witlist */
+/* style.css */
+
+/* --- Wishlist Sidebar Styles --- */
+
+/* The overlay that dims the background */
+#wishlist-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+#wishlist-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The sidebar container */
+#wishlist-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px; /* Adjust width as needed */
+  max-width: 90%;
+  height: 100%;
+  background-color: #ffffff;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transform: translateY(-100%);
+  transition: transform  0.7s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+#wishlist-sidebar.show {
+  transform: translateX(0);
+}
+
+/* Sidebar Header */
+.wishlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eeeeeebe;
+}
+
+
+
+/* Container for the products */
+#wishlist-items-container {
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.empty-wishlist-msg {
+    text-align: center;
+    color: #902e2e;
+    margin-top: 50px;
+}
+
+/* Individual wishlist item styling */
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.wishlist-item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+.wishlist-item-remove {
+  background: transparent;
+  border: none;
+  color: #ff4b4b;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.wishlist-item-remove:hover {
+  color: #000;
+  transform: scale(1.2);
+}
+
+
+.wishlist-item-info {
+  flex-grow: 1;
+}
+
+.wishlist-item-info h4 {
+  font-size: 1rem;
+  margin: 0 0 5px 0;
+}
+
+.wishlist-item-info p {
+  margin: 0;
+  color: #555;
+  font-weight: bold;
+}
+
+
+
+/* Styling for the new header icon */
+.wishlist-icon-container {
+    position: relative;
+    cursor: pointer;
+    font-size: 24px; /* Adjust icon size */
+    margin: 0 15px;
+}
+
+.wishlist-tooltip {
+    visibility: hidden;
+    width: 120px;
+    /* background-color: black; */
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.wishlist-icon-container:hover .wishlist-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/*  */
+
+
+.toast-message {
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
+  background: #000;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+.toast-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ABOUT US */
+/* Main container for the about section */
+.about {
+    width: 85%;
+    margin: 9rem auto 4rem auto; /* Increased bottom margin for better spacing */
+}
+
+/* Flex container for the two columns */
+.about-flex {
+    display: flex;
+    align-items: center; /* Vertically centers the content */
+    flex-wrap: wrap;     /* Allows items to stack on smaller screens */
+    gap: 2rem;           /* Adds space between the text and image */
+}
+
+/* Individual columns (text and image) */
+.about-flex .about-child {
+    flex: 1;             /* Each child takes up equal space */
+    min-width: 300px;    /* Prevents columns from becoming too narrow */
+}
+
+/* --- Content Styling --- */
+
+.about-child h1 {
+    font-size: 36px;     /* Slightly larger for more impact */
+    color: #000000;
+    font-weight: 500;    /* A bit bolder */
+    margin-bottom: 1.5rem; /* Consistent spacing */
+}
+
+.about-child p {
+    font-size: 16px;
+    color: #555;        /* A softer gray for better readability */
+    line-height: 1.6;    /* Improved line spacing for easier reading */
+    margin-bottom: 1.5rem;
+}
+
+.about-child img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px; /* Adds a modern, slightly rounded corner */
+    display: block;      /* Fixes potential extra space below the image */
+}
+
+/* --- Button Styling --- */
+
+.about-child button {
+    background-color: transparent;
+    border: 1px solid #333; /* Slightly thicker border */
+    border-radius: 50px;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition */
+}
+
+.about-child button a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease; /* Smooth transition for the text color */
+}
+
+.about-child button:hover {
+    background-color: #000;
+}
+
+.about-child button:hover a {
+    color: #fff;
+}
+
+
+/* --- Breadcrumb Title Styling --- */
+
+.about-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2rem; /* Adds space below the breadcrumb */
+    padding: 0;
+}
+
+.about-title a {
+    text-decoration: none;
+}
+
+.about-title p {
+    margin: 0;
+    color: #242424;
+    font-size: 15px;
+}
+
+/* The "Home" link in the breadcrumb */
+.about-title a p {
+    color: #777;
+    transition: color 0.3s ease;
+}
+
+.about-title a:hover p {
+    color: #000; /* Darkens on hover */
+}
+
+
+/* about continue */
+
+    /* Wrapper / container */
+    .wrap{
+      max-width:var(--container);
+      margin:0 auto;
+      padding:24px;
+    }
+
+
+    /* Hero two-column */
+    .hero{
+      display:flex;
+      gap:40px;
+      align-items:center;
+      margin-top:18px;
+      padding:28px 0;
+    }
+    .hero .hero-left,
+    .hero .hero-right{
+      flex:1 1 0;
+    }
+    .hero-left img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:4px;
+      box-shadow: 0 6px 18px rgba(31,41,55,0.06);
+    }
+    .hero-right{
+      padding:10px 6px;
+    }
+    .eyebrow{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .hero-title{
+      font-family: "Playfair Display", serif;
+      font-size:40px;
+      line-height:1.05;
+      margin:0 0 18px;
+      color:var(--accent);
+      font-weight:600;
+    }
+    .hero-text{color:var(--muted); max-width:540px;}
+
+    /* Testimonial strip (image left, quote right) */
+    .testimonial{
+      display:flex;
+      gap:40px;
+      align-items:center;
+      padding:40px 0;
+      border-top:1px solid rgba(0,0,0,0.04);
+      border-bottom:1px solid rgba(0,0,0,0.04);
+      margin-top:30px;
+    }
+    .testimonial .t-left{flex:1; }
+    .testimonial .t-left img{width:100%; height:auto; border-radius:4px;}
+    .testimonial .t-right{flex:1; padding:6px 12px;}
+    .quote{
+      font-size:18px;
+      color:var(--text);
+      font-style:normal;
+      margin-bottom:14px;
+      line-height:1.6;
+    }
+    .quote .stars{color: #111; letter-spacing:6px; margin-bottom:8px; display:block;}
+    .quote-author{font-weight:600; font-size:14px; color:var(--muted);}
+
+
+/* --- Scroll To Top Button --- */
+#scrollToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    z-index: 998; /* Below the sidebar overlay */
+
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px); /* Starts slightly lower for a nice pop-in effect */
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+/* This class will be added by JavaScript to show the button */
+#scrollToTop.show-scroll {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scrollToTop:hover {
+    background-color: #333;
+}
+
+
+/* --- Notification Message --- */
+.div-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Horizontally centers the element */
+    background-color: #28a745; /* Green for success */
+    color: white;
+    padding: 15px 40px 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    z-index: 1001; /* Above everything */
+
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50px); /* Starts higher for a slide-down effect */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* This class will be added by JavaScript to show the message */
+.div-message.show-message {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.div-message p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.cancel-message {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    opacity: 0.8;
+}
+
+.cancel-message:hover {
+    opacity: 1;
+}
+
+/* =======================================
+   MEDIA QUERY: SMALLER DESKTOPS / TABLETS (Max 992px)
+   ======================================= */
+@media (max-width: 992px) {
+    /* Header/Navigation (nav1) */
+    .nav1 {
+        padding: 10px 15px 0 !important;
+    }
+    .logo {
+        width: 100px; /* Adjust logo size */
+    }
+    .nav1 .search-box {
+        display: none; /* Hide the desktop search box */
+    }
+    .nav1 .logCart {
+        gap: 15px; /* Tighten space between cart/login icons */
+    }
+    .nav2 {
+        display: none; /* Hide the desktop second navigation bar entirely */
+    }
+
+    /* Section 1: Hero Banners */
+    .section1 {
+        margin-top: 6rem; /* Adjust margin after hiding nav2 */
+        height: auto; /* Allow height to adjust */
+        flex-direction: column;
+        gap: 20px;
+    }
+    .euroSec {
+        width: 90%;
+        height: 300px;
+        padding: 5rem 1rem; /* Adjust padding for smaller height */
+    }
+    .euroSec h1 {
+        font-size: 2.5rem; /* Smaller heading */
+    }
+    
+    /* Product Grid (Section 3) - Transition to 2 columns */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 30px;
+        width: 95%;
+    }
+    .img-box {
+        height: 300px; /* Adjust product image height */
+    }
+
+    /* Section 4: Banner */
+    .sec4-div {
+        width: 95%;
+        padding: 60px 20px;
+    }
+    .section4 .sec4-div h1 {
+        font-size: 3rem;
+    }
+    
+    /* Footer (fd11 sections) - Transition to 2 columns */
+    .footer-div1 {
+        height: auto; /* Allow height to adjust */
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 20px;
+        padding: 20px 0;
+    }
+    footer {
+        height: auto;
+    }
+}
+
+/* =======================================
+   MEDIA QUERY: MOBILE PHONES (Max 600px)
+   ======================================= */
+@media (max-width: 600px) {
+    /* Header/Navigation (nav1) */
+    .nav1 {
+        padding: 10px 10px 0 !important;
+    }
+    .logCart, .logout-icon {
+        display: none !important; /* Hide desktop log/cart/logout for mobile menu takeover */
+    }
+    .media {
+        display: flex !important; /* Show the hamburger menu icon */
+        align-items: center;
+        gap: 10px;
+    }
+    .media i {
+        font-size: 24px;
+    }
+    .logo {
+        width: 80px;
+    }
+
+    /* Section 1: Hero Banners */
+    .section1 {
+        margin-top: 4rem; /* Smaller margin for phones */
+    }
+    .euroSec {
+        width: 95%;
+        height: 200px;
+        padding: 2rem 1rem;
+    }
+    .euroSec h1 {
+        font-size: 1.2rem;
+    }
+    .euroSec p {
+        font-size: 0.9rem;
+    }
+    
+    /* Section 2: Small Image Categories */
+    .section2 {
+        overflow-x: auto; /* Enable horizontal scrolling */
+        justify-content: flex-start;
+        width: 95%;
+        gap: 3rem;
+    }
+    .section2 .small-img {
+        min-width: 100px;
+    }
+    
+    /* Section 3: Product Grid - Stack products vertically */
+    .section3 .sec3-title h1 {
+        font-size: 2.5rem;
+    }
+    .section3 .sec3-title ul {
+        gap: 15px;
+    }
+    .section3 .sec3-title ul li a {
+        font-size: 13px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* Single column stack */
+        width: 95%;
+    }
+    .img-box {
+        height: 350px;
+    }
+    
+    /* Section 4: Banner */
+    .section4 .sec4-div h1 {
+        font-size: 2rem;
+    }
+    .section4 .sec4-div p {
+        font-size: 14px;
+    }
+
+    /* Section 5: Instagram */
+    .sec52-div {
+        overflow-x: auto;
+        justify-content: flex-start;
+        width: 95%;
+        gap: 15px;
+    }
+    .sec4-img {
+        min-width: 150px;
+    }
+
+    /* Footer - Stack all columns vertically */
+    .footer-div1 {
+        grid-template-columns: 1fr; /* Single column */
+        gap: 30px;
+    }
+    .footer-div1 .fd12 ul input,
+    .footer-div1 .fd12 ul button {
+        width: 100%;
+    }
+    #moveup {
+        margin-top: 0;
+    }
+    
+    /* Copyright/Bottom Footer */
+    .footer-div2 .fd21 {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .footer-div2 .fd21 ul {
+        flex-direction: column;
+        gap: 5px;
+        padding: 0;
+    }
+}
+/* ========== RESPONSIVENESS ========== */
+
+/* 🟢 Tablets (≤1024px) */
+@media (max-width: 1024px) {
+  .nav1 {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 20px;
+  }
+
+  .search-box {
+    width: 60%;
+  }
+
+  .nav2 ul {
+    gap: 2rem;
+  }
+
+  .section1 {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .euroSec {
+    width: 90%;
+    height: 50vh;
+    padding: 5rem 1rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section4 .sec4-div {
+    padding: 5rem 2rem;
+  }
+
+  .footer-div1 {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 20px;
+  }
+}
+
+/* 🟡 Mobile Devices (≤768px) */
+@media (max-width: 768px) {
+  .nav1 {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 90%;
+  }
+
+  .nav2 ul {
+    display: none; /* hide large nav */
+  }
+
+  .media {
+    display: block !important; /* show hamburger or mobile nav */
+  }
+
+  .section1 {
+    margin-top: 6rem;
+  }
+
+  .euroSec h1 {
+    font-size: 32px;
+  }
+
+  .euroSec p {
+    font-size: 14px;
+  }
+
+  .section2 {
+    width: 95%;
+    gap: 2rem;
+  }
+
+  .section3 .sec3-title h1 {
+    font-size: 40px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .section4 .sec4-div h1 {
+    font-size: 42px;
+  }
+
+  .section4 .sec4-div p {
+    font-size: 16px;
+  }
+
+  .sec52-div {
+    gap: 1rem;
+  }
+
+  footer {
+    height: auto;
+    text-align: center;
+  }
+
+  .footer-div1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .footer-div2 .fd21 {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+/* 🔴 Small Phones (≤480px) */
+@media (max-width: 480px) {
+  .search-box {
+    width: 100%;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .custom-select {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .euroSec {
+    padding: 4rem 1rem;
+  }
+
+  .euroSec h1 {
+    font-size: 26px;
+  }
+
+  .euroSec p {
+    font-size: 13px;
+  }
+
+  .section3 .sec3-title h1 {
+    font-size: 28px;
+  }
+
+  .section4 .sec4-div {
+    padding: 3rem 1rem;
+  }
+
+  .section4 .sec4-div h1 {
+    font-size: 32px;
+  }
+
+  .footer-div1 .fd11 ul li,
+  .footer-div1 .fd12 ul li {
+    font-size: 12px;
+  }
+
+  #scrollToTop {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Aceno</title>
+
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/login.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/css/intlTelInput.min.css" />
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="signup-video">
+            <video autoplay muted loop playsinline>
+                <source src="/image/loginv.webm" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="login-form-box">
+            <h1 class="brand-name">Aceno</h1>
+            <p class="welcome-text">Welcome back! Please log in to your account.</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email address" required>
+                </div>
+
+                <div class="input-group password-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fa fa-eye toggle-password"></i>
+                </div>
+
+                <button type="submit" id="login-btn">Login</button>
+            </form>
+
+            <div class="extras">
+                <a href="#" class="forgot">Forgot Password?</a>
+            </div>
+
+            <div class="divider">
+                <span></span>
+                <p>or</p>
+                <span></span>
+            </div>
+
+            <button class="social-btn google">
+                <i class="fa-brands fa-google"></i> Continue with Google
+            </button>
+
+            <div id="phone-login-section" class="phone-login-section">
+                <h3>Login with Phone Number</h3>
+                
+                <div class="input-group">
+                    <input type="tel" id="phone-number" placeholder="Enter phone number" />
+                </div>
+
+                <div id="recaptcha-container"></div>
+
+                <button id="send-otp-btn" class="btn">Send OTP</button>
+
+                <div id="otp-section" style="display: none;">
+                    <input type="text" id="otp-code" placeholder="Enter OTP code" />
+                    <button id="verify-otp-btn" class="btn">Verify OTP</button>
+                </div>
+            </div>
+
+            <button id="phone-login-btn" class="btn-outline">Login with Phone</button>
+
+
+            <p class="signup-text">
+                Don’t have an account? <a href="/TML/signup.html">Create one</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/js/intlTelInput.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script type="module" src="/JS/login.js"></script>
+
+</body>
+
+</html>

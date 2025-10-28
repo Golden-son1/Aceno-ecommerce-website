@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Reid Fashion</title>
+  <link rel="stylesheet" href="/css/cart.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/index.html">Home</a>
+      <a href="/TML/cart.html">Cart</a>
+      <span class="cart-num">0 item(s)</span>
+    </nav>
+  </header>
+
+  <!-- Empty Cart Message -->
+  <div id="empty-cart-message" class="empty-cart-msg section">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <h2>Your Cart is Empty!</h2>
+    <p>Browse our categories and discover the best deals!</p>
+    <a href="/index.html"><button>Start Shopping</button></a>
+  </div>
+
+  <!-- Cart Table -->
+  <div class="cart-content section">
+    <table class="carts-table">
+      <thead>
+        <tr>
+          <th>Delete</th>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Size</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items-container">
+        <!-- JS will inject rows here -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Cart Summary -->
+  <div class="cart-total section">
+    <div class="summary-row">
+      <p>Subtotal</p>
+      <span id="cart-subtotal">$0.00</span>
+    </div>
+    <div class="summary-row">
+      <p>Total Items</p>
+      <span id="cart-total-items">0</span>
+    </div>
+    <div class="summary-row">
+      <button id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script type="module" src="/JS/main.js"></script>
+  <script type="module" src="/JS/cart.js"></script>
+</body>
+</html>
